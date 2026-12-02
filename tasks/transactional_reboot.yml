@@ -23,12 +23,11 @@
       ansible.builtin.reboot:
         msg: Rebooting the system to apply transactional update changes.
       when:
-        - ad_integration_transactional_update_reboot_ok is not none
-        - ad_integration_transactional_update_reboot_ok | bool
+        - ad_integration_transactional_update_reboot_ok | d(false) | bool
 
     - name: Fail if reboot is needed and not set
       ansible.builtin.fail:
         msg: >
           Reboot is required but not allowed. Please set 'ad_integration_transactional_update_reboot_ok' to proceed.
       when:
-        - ad_integration_transactional_update_reboot_ok is none
+        - ad_integration_transactional_update_reboot_ok | d(none) is none

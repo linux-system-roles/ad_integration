@@ -7,18 +7,15 @@
     fail_msg: >-
       ad_integration_realm must be a string,
       got {{ ad_integration_realm | type_debug }}
-  when: ad_integration_realm is not none
+  when:
+    - ad_integration_realm is defined
+    - ad_integration_realm is not none
+    - ad_integration_realm != ''
 
 - name: Ensure that mandatory variable ad_integration_realm is available
   ansible.builtin.fail:
     msg: Variable ad_integration_realm must be provided!
-  when: not ad_integration_realm
-
-- name: Assert requested realm state is valid
-  ansible.builtin.assert:
-    that:
-      - ad_integration_state in ['present', 'absent']
-    fail_msg: ad_integration_state must be present or absent
+  when: not ad_integration_realm | d(false)
 
 - name: Assert remote leave actions are mutually exclusive
   ansible.builtin.assert:
@@ -35,6 +32,7 @@
       - ad_integration_leave_computer_name is none or
         ad_integration_leave_computer_name is string
     fail_msg: ad_integration_leave_computer_name must be null or a string
+  when: ad_integration_leave_computer_name is defined
 
 - name: Assert ad_integration_join_to_dc is null or a string
   ansible.builtin.assert:
@@ -77,7 +75,7 @@
   when:
     - ad_integration_state == 'present'
     - ad_integration_manage_timesync | bool
-    - ad_integration_timesync_source is none
+    - ad_integration_timesync_source | d(none) is none
 
 - name: Assert ad_integration_dns_server is null or a string
   ansible.builtin.assert:
@@ -120,9 +118,9 @@
   when:
     - ad_integration_state == 'present'
     - ad_integration_manage_dns | bool
-    - (ad_integration_dns_server is none or
-       ad_integration_dns_connection_name is none or
-       ad_integration_dns_connection_type is none)
+    - (ad_integration_dns_server | d(none) is none or
+       ad_integration_dns_connection_name | d(none) is none or
+       ad_integration_dns_connection_type | d(none) is none)
 
 - name: Assert ad_dyndns_iface is null, a string, or a list of strings
   ansible.builtin.assert:
@@ -221,3 +219,4 @@
     fail_msg: >-
       ad_integration_transactional_update_reboot_ok must be null or a boolean,
       got {{ ad_integration_transactional_update_reboot_ok | type_debug }}
+  when: ad_integration_transactional_update_reboot_ok is defined

@@ -11,8 +11,7 @@ argument_specs:
       and configure SSSD including dynamic DNS updates.
     options:
       ad_integration_realm:
-        type: raw
-        default: null
+        type: str
         description: >
           The Active Directory realm or domain name to join. A
           non-empty string must be provided. When managing SSSD
@@ -32,12 +31,11 @@ argument_specs:
           The Active Directory user used to authenticate the domain
           join.
       ad_integration_join_to_dc:
-        type: raw
-        default: null
+        type: str
         description: >
           The hostname of a specific Active Directory domain
-          controller to join through directly. Accepts `null` or a
-          hostname string. IP addresses are not supported.
+          controller to join through directly. IP addresses are
+          not supported.
       ad_integration_force_rejoin:
         type: bool
         default: false
@@ -70,11 +68,11 @@ argument_specs:
           before local unconfiguration. Cannot be used with
           ad_integration_leave_remove_computer.
       ad_integration_leave_computer_name:
-        type: raw
-        default: null
+        type: str
         description: >
-          Computer name passed to adcli reset-computer. Null uses the
-          host's FQDN. Only used when resetting the computer account.
+          Computer name passed to adcli reset-computer. When not
+          set, the host's FQDN is used. Only used when resetting
+          the computer account.
       ad_integration_leave_sssd_cache_delete:
         type: bool
         default: false
@@ -110,12 +108,11 @@ argument_specs:
           adcli; `samba` uses Samba tools. Not all values are
           supported for all realms.
       ad_integration_computer_ou:
-        type: raw
-        default: null
+        type: str
         description: >
           The distinguished name of an organizational unit in which
-          to create the computer account. Accepts `null`, a DN
-          relative to the Root DSE, or a complete LDAP DN.
+          to create the computer account. It can be a DN relative
+          to the Root DSE, or a complete LDAP DN.
       ad_integration_manage_timesync:
         type: bool
         default: false
@@ -126,13 +123,11 @@ argument_specs:
           Providing `ad_integration_timesync_source` also enables
           this setting.
       ad_integration_timesync_source:
-        type: raw
-        default: null
+        type: str
         description: >
           The hostname or IP address of the time source used to
-          synchronize the system clock. Accepts `null` or a string.
-          Only applicable when `ad_integration_manage_timesync` is
-          `true`.
+          synchronize the system clock. Only applicable when
+          `ad_integration_manage_timesync` is `true`.
       ad_integration_manage_crypto_policies:
         type: bool
         default: false
@@ -162,28 +157,24 @@ argument_specs:
           `ad_integration_dns_connection_name`, and
           `ad_integration_dns_connection_type` must be provided.
       ad_integration_dns_server:
-        type: raw
-        default: null
+        type: str
         description: >
           The IP address of the DNS server to add to the existing
-          network configuration. Accepts `null` or a string. Only
-          applicable when `ad_integration_manage_dns` is `true`.
+          network configuration. Only applicable when
+          `ad_integration_manage_dns` is `true`.
       ad_integration_dns_connection_name:
-        type: raw
-        default: null
+        type: str
         description: >
           The name of the connection profile to configure via the
           `network` role. This is not the name of the networking
-          interface. Accepts `null` or a string. Only applicable
-          when `ad_integration_manage_dns` is `true`.
+          interface. Only applicable when
+          `ad_integration_manage_dns` is `true`.
       ad_integration_dns_connection_type:
-        type: raw
-        default: null
+        type: str
         description: >
           The network connection type of the profile to configure,
-          such as `ethernet`, `bridge`, or `bond`. Accepts `null`
-          or a string. Only applicable when
-          `ad_integration_manage_dns` is `true`.
+          such as `ethernet`, `bridge`, or `bond`. Only applicable
+          when `ad_integration_manage_dns` is `true`.
       ad_dyndns_update:
         type: bool
         default: false
@@ -200,11 +191,10 @@ argument_specs:
           `ad_dyndns_update` is `true`.
       ad_dyndns_iface:
         type: raw
-        default: null
         description: >
           The interface or list of interfaces whose IP addresses
-          should be used for dynamic DNS updates. Accepts `null`,
-          a string, or a list of strings. The special value `*`
+          should be used for dynamic DNS updates. Accepts a
+          string or a list of strings. The special value `*`
           uses all IP addresses from all interfaces. Only
           applicable when `ad_dyndns_update` is `true`.
       ad_dyndns_refresh_interval:
@@ -229,21 +219,19 @@ argument_specs:
           communicating with the DNS server. Only applicable when
           `ad_dyndns_update` is `true`.
       ad_dyndns_auth:
-        type: raw
-        default: null
+        type: str
         description: >
           The authentication method used for secure DNS updates of
-          A and AAAA records. Accepts `null`, `GSS-TSIG` for
+          A and AAAA records. Accepts `GSS-TSIG` for
           GSS-TSIG authentication, or `none` to allow insecure
           updates. Only applicable when `ad_dyndns_update` is
           `true`.
       ad_dyndns_server:
-        type: raw
-        default: null
+        type: str
         description: >
           The DNS server to use when performing a DNS update if
-          autodetection fails. Accepts `null` or a string. Only
-          applicable when `ad_dyndns_update` is `true`.
+          autodetection fails. Only applicable when
+          `ad_dyndns_update` is `true`.
       ad_integration_join_parameters:
         type: str
         default: ""
@@ -345,12 +333,11 @@ argument_specs:
           An invalid configuration fails the role and prevents that
           restart.
       ad_integration_transactional_update_reboot_ok:
-        type: raw
-        default: null
+        type: bool
         description: >
           Whether to permit reboots required by transactional updates. Set
           to `true` to allow reboots, `false` to disallow reboots, or
           leave unset so that the role will fail to ensure the reboot
-          requirement is not overlooked. Accepts a boolean value or `null`.
+          requirement is not overlooked.
           Only managed nodes whose OS uses transactional updates read it;
           on other systems it is ignored.
