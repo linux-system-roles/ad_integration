@@ -172,7 +172,7 @@ Default: false
 The computer name passed to `adcli reset-computer`. By default, the role uses
 the host's FQDN. Set this when the AD computer account uses a different name.
 
-Default: null
+Default: Not set (the role uses the host's FQDN)
 
 #### ad_integration_leave_sssd_cache_delete
 
@@ -309,15 +309,18 @@ Default: false
 
 #### ad_dyndns_auth
 
-Optional. If true, GSS-TSIG authentication will be used for secure updates with the DNS server when updating A and AAAA records. Only applicable if [ad_dyndns_update](#ad_dyndns_update) is true
+Optional. The authentication method used for secure updates of A and AAAA
+records with the DNS server. Valid values are `GSS-TSIG` for GSS-TSIG
+authentication or `none` to allow insecure updates. Only applicable if
+[ad_dyndns_update](#ad_dyndns_update) is true
 
-Default: true
+Default: Not set (SSSD uses GSS-TSIG)
 
 #### ad_dyndns_server
 
 Optional. DNS server to use when performing a DNS update when autodetection settings fail. Only applicable if [ad_dyndns_update](#ad_dyndns_update) is true
 
-Default: None (let nsupdate choose the server)
+Default: Not set (let nsupdate choose the server)
 
 #### ad_integration_join_parameters
 
@@ -471,7 +474,7 @@ custom handling of the reboot requirement. If this variable is not set, the role
 will fail to ensure the reboot requirement is not overlooked. For
 non-transactional update systems, this variable is ignored.
 
-Default: null
+Default: Not set (the role fails if a reboot is required)
 
 ## Example Playbook
 

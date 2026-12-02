@@ -5,7 +5,7 @@
   set_fact:
     ad_integration_manage_timesync: true
   when:
-    - ad_integration_timesync_source is not none
+    - ad_integration_timesync_source | d(none) is not none
     - ad_integration_timesync_source | length > 0
 
 # Validate manage crypto variables
@@ -139,7 +139,7 @@
   changed_when: true
 
 - name: Remove any duplicate domain sections after realm leave
-  when: __ad_integration_has_duplicates | d(false)
+  when: __ad_integration_has_duplicates | d(false) | bool
   vars:
     __ad_matching_section_names: "{{ __ad_integration_matching_sections_before | d({}) | dict2items | map(attribute='key') | list }}"
   block:
@@ -176,7 +176,7 @@
       {{ ad_integration_membership_software | quote }}
       {{ ad_integration_join_to_dc | quote }}
   no_log: "{{ ad_integration_secure_logging }}"
-  when: ad_integration_join_to_dc is not none
+  when: ad_integration_join_to_dc | d(none) is not none
 
 - name: Build Join Command - Perform discovery-based realm join operation
   set_fact:
@@ -190,7 +190,7 @@
       {{ ad_integration_membership_software | quote }}
       {{ ad_integration_realm | quote }}
   no_log: "{{ ad_integration_secure_logging }}"
-  when: ad_integration_join_to_dc is none
+  when: ad_integration_join_to_dc | d(none) is none
 
 - name: Show the join command for debug
   debug:
@@ -202,7 +202,7 @@
         without check mode.
       - "{{ __ad_integration_debug_command }}"
   when:
-    - ad_integration_join_to_dc == __ad_integration_sample_dc
+    - ad_integration_join_to_dc | d(none) == __ad_integration_sample_dc
       or ad_integration_realm == __ad_integration_sample_realm
       or ansible_check_mode
 
@@ -212,7 +212,7 @@
     stdin: "{{ ad_integration_password }}"
   no_log: "{{ ad_integration_secure_logging }}"
   when:
-    - ad_integration_join_to_dc != __ad_integration_sample_dc
+    - ad_integration_join_to_dc | d(none) != __ad_integration_sample_dc
     - ad_integration_realm != __ad_integration_sample_realm
     - not ansible_check_mode
   register: __realm_join_output
@@ -305,7 +305,7 @@
           value: "{{ ad_dyndns_ttl | int }}"
         - key: dyndns_iface
           value: "{{ ad_dyndns_iface | string
-            if ad_dyndns_iface is not none else '' }}"
+            if ad_dyndns_iface | d(none) is not none else '' }}"
         - key: dyndns_refresh_interval
           value: "{{ ad_dyndns_refresh_interval | int }}"
         - key: dyndns_update_ptr
@@ -313,10 +313,11 @@
         - key: dyndns_force_tcp
           value: "{{ ad_dyndns_force_tcp | string }}"
         - key: dyndns_auth
-          value: "{{ ad_dyndns_auth | string if ad_dyndns_auth else '' }}"
+          value: "{{ ad_dyndns_auth | string
+            if ad_dyndns_auth | d(false) else '' }}"
         - key: dyndns_server
           value: "{{ ad_dyndns_server | string
-            if ad_dyndns_server is not none else '' }}"
+            if ad_dyndns_server | d(none) is not none else '' }}"
         # For dynamic dns to work the machine either needs fqdn in hostname
         # or ad_hostname needs to be defined.
         - key: ad_hostname
@@ -356,9 +357,11 @@
         __ad_integration_ini_file_mode: "{{ __ad_integration_sssd_conf_mode }}"
       loop:
         - key: dyndns_iface
-          value: "{{ '' if ad_dyndns_iface is none else ad_dyndns_iface }}"
+          value: "{{ '' if ad_dyndns_iface | d(none) is none
+            else ad_dyndns_iface }}"
         - key: dyndns_server
-          value: "{{ '' if ad_dyndns_server is none else ad_dyndns_server }}"
+          value: "{{ '' if ad_dyndns_server | d(none) is none
+            else ad_dyndns_server }}"
       when:
         - ad_dyndns_update | bool
         - item.value is none or item.value == ''

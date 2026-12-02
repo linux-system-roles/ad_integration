@@ -49,7 +49,7 @@
   when:
     - __ad_integration_leave_joined
     - ad_integration_leave_reset_computer | bool
-    - ad_integration_leave_computer_name is none
+    - ad_integration_leave_computer_name | d(none) is none
     - ansible_facts.fqdn is not defined
 
 - name: Reset the remote computer account before local leave
@@ -62,7 +62,7 @@
       - "--login-user={{ ad_integration_user }}"
       - --stdin-password
       - "{{ ad_integration_leave_computer_name
-            if ad_integration_leave_computer_name is not none
+            if ad_integration_leave_computer_name | d(none) is not none
             else ansible_facts.fqdn }}"
     stdin: "{{ ad_integration_password }}"
   no_log: "{{ ad_integration_secure_logging }}"

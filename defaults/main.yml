@@ -3,18 +3,12 @@
 # This file also serves as a documentation for such a variables.
 
 ## Required vars
-# Realm name to join
-ad_integration_realm: null
 # Password of the user used to authenticate the join operation
 ad_integration_password: ""
 
 ## Optional vars
 # Active Directory user used to join the domain
 ad_integration_user: "Administrator"
-
-# Active Directory domain controller's host name or IP address to join
-# via that domain controller directly.
-ad_integration_join_to_dc: null
 
 # Leave existing domain prior to performing join.
 ad_integration_force_rejoin: false
@@ -30,9 +24,6 @@ ad_integration_leave_remove_computer: false
 # If leaving, reset the remote computer account through adcli before locally
 # leaving. Cannot be combined with ad_integration_leave_remove_computer.
 ad_integration_leave_reset_computer: false
-
-# Computer name to reset in AD; null uses the host's FQDN.
-ad_integration_leave_computer_name: null
 
 # If leaving, delete only the selected realm's SSSD cache and timestamp files.
 # SSSD is briefly stopped and restored if it was running.
@@ -50,18 +41,10 @@ ad_integration_client_software: "sssd"
 # Possible values include samba or adcli.
 ad_integration_membership_software: "adcli"
 
-# The distinguished name of an organizational unit to create the computer
-# account.  It can be relative to the Root DSE, or a complete LDAP DN.
-ad_integration_computer_ou: null
-
 # If true, the ad_integration role will use fedora.linux_system_roles.timesync.
 # `ad_integration_timesync_source` variable is required,
 # time will then be synchronized with this server.
 ad_integration_manage_timesync: false
-
-# Hostname or IP address of time source to synchronize the system clock with.
-# Only applicable if `ad_integration_manage_timesync` is true.
-ad_integration_timesync_source: null
 
 # If true, the ad_integration role will use
 # fedora.linux_system_roles.crypto_policies as needed
@@ -81,19 +64,6 @@ ad_integration_allow_rc4_crypto: false
 # `ad_integration_dns_connection_type`
 ad_integration_manage_dns: false
 
-# IP address of DNS server to add to existing networking configuration
-ad_integration_dns_server: null
-
-# The name option identifies the connection profile to be configured by the
-# network role. It is not the name of the networking interface for which the
-# profile applies.
-# Only applicable if `ad_integration_manage_dns` is true
-ad_integration_dns_connection_name: null
-
-# Network connection type, the network role contains a list of possible values.
-# Only applicable if `ad_integration_manage_dns` is true
-ad_integration_dns_connection_type: null
-
 # If true, SSSD is configured to automatically update the AD DNS server with
 # the IP address of the client.
 # If true, then the following optional variables can be set for fine tuning:
@@ -112,12 +82,6 @@ ad_dyndns_update: false
 # Only applicable if `ad_dyndns_update` is true
 ad_dyndns_ttl: 3600
 
-# Optional. Interface or a list of interfaces whose IP addresses should be used
-# for dynamic DNS updates. Special value "*" implies all IPs from all interfaces
-# should be used.
-# Only applicable if `ad_dyndns_update` is true
-ad_dyndns_iface: null
-
 # Optional. How often should, in seconds, periodic DNS updates be performed in
 # addition to when the back end goes online.
 # Note: lowest possible value is 60 seconds. If value less than 60 is specified
@@ -133,18 +97,6 @@ ad_dyndns_update_ptr: true
 # communicating with the DNS server.
 # Only applicable if `ad_dyndns_update` is true
 ad_dyndns_force_tcp: false
-
-# Optional. GSS-TSIG authentication is used for secure updates
-# with the DNS server when updating A and AAAA records.
-# Valid values are "GSS-TSIG" or "none" allowing insecure updates.
-# The default value in sssd is 'GSS-TSIG'.
-# Only applicable if `ad_dyndns_update` is true
-ad_dyndns_auth: null
-
-# Optional. DNS server to use when performing a DNS update when autodetection
-# settings fail.
-# Only applicable if `ad_dyndns_update` is true
-ad_dyndns_server: null
 
 # Any additional parameters passed to realm join command
 # Useful for passing things like --user-principal etc.
@@ -186,6 +138,3 @@ ad_integration_secure_logging: true
 
 # Validate SSSD configuration after edits and before restarting SSSD.
 ad_integration_validate_sssd_config: true
-
-# Transactional update reboot: true reboots, false only notifies, null fails
-ad_integration_transactional_update_reboot_ok: null

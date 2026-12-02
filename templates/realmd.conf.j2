@@ -7,7 +7,7 @@ default-client = {{ ad_integration_client_software }}
 
 [{{ ad_integration_realm | lower }}]
 automatic-id-mapping = {{ ad_integration_auto_id_mapping }}
-{% if ad_integration_computer_ou %}
+{% if ad_integration_computer_ou | d(false) %}
 computer-ou = {{ ad_integration_computer_ou }}
 {% endif %}
 {% if ad_integration_preserve_authselect_profile %}
