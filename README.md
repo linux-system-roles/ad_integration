@@ -283,7 +283,7 @@ Default: 3600
 
 #### ad_dyndns_iface
 
-Optional. Interface or a list of interfaces whose IP addresses should be used for dynamic DNS updates. Special value "*" implies all IPs from all interfaces should be used. Only applicable if [ad_dyndns_update](#ad_dyndns_update) is true
+Optional. List of interfaces whose IP addresses should be used for dynamic DNS updates. Use a single-element list for one interface. Special value "*" implies all IPs from all interfaces should be used. Only applicable if [ad_dyndns_update](#ad_dyndns_update) is true
 
 Default: Use the IP addresses of the interface which is used for AD LDAP connection
 

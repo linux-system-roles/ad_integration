@@ -386,7 +386,7 @@
               ansible.builtin.set_fact:
                 __invalid_input_dyndns_iface_int_failed: true
               when: >-
-                "ad_dyndns_iface must be null, a string, or a list of strings, got int" in
+                "ad_dyndns_iface must be null or a list of strings, got int" in
                 __invalid_input_failure_messages
 
         - name: Assert ad_dyndns_iface as integer was rejected
@@ -409,7 +409,9 @@
               ansible.builtin.set_fact:
                 __invalid_input_dyndns_iface_dict_failed: true
               when: >-
-                "ad_dyndns_iface must be null, a string, or a list of strings, got dict" in
+                "ad_dyndns_iface must be null or a list of strings, got dict" in
+                __invalid_input_failure_messages or
+                'unable to convert to list' in
                 __invalid_input_failure_messages
 
         - name: Assert ad_dyndns_iface as dict was rejected
@@ -419,6 +421,28 @@
             fail_msg: >-
               assert_role_vars should reject ad_dyndns_iface when
               given a dictionary value
+
+        - name: Assert rejects ad_dyndns_iface as a string
+          block:
+            - name: Run role with ad_dyndns_iface as a string
+              ansible.builtin.include_tasks: tasks/run_role_with_clear_facts.yml
+              vars:
+                ad_dyndns_iface: eth0
+          rescue:
+            - name: Mark ad_dyndns_iface string rejected
+              ansible.builtin.set_fact:
+                __invalid_input_dyndns_iface_string_failed: true
+              when: >-
+                'ad_dyndns_iface must be null or a list of strings' in
+                __invalid_input_failure_messages
+
+        - name: Assert ad_dyndns_iface as string was rejected
+          ansible.builtin.assert:
+            that:
+              - __invalid_input_dyndns_iface_string_failed | default(false)
+            fail_msg: >-
+              assert_role_vars should reject ad_dyndns_iface when
+              given a string value
 
         - name: Assert rejects ad_dyndns_auth as integer
           block:

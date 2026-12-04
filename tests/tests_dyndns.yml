@@ -41,7 +41,8 @@
           include_tasks: tasks/run_role_with_clear_facts.yml
           vars:
             __sr_public: true
-            ad_dyndns_iface: TESTING
+            ad_dyndns_iface:
+              - TESTING
             ad_dyndns_server: 127.0.0.1
             ad_dyndns_auth: GSS-TSIG
             ad_dyndns_update: true

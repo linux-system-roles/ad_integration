@@ -190,12 +190,13 @@ argument_specs:
           administrator on the server. Only applicable when
           `ad_dyndns_update` is `true`.
       ad_dyndns_iface:
-        type: raw
+        type: list
+        elements: str
         description: >
-          The interface or list of interfaces whose IP addresses
-          should be used for dynamic DNS updates. Accepts a
-          string or a list of strings. The special value `*`
-          uses all IP addresses from all interfaces. Only
+          The interfaces whose IP addresses should be used for
+          dynamic DNS updates, as a list of strings. Use a
+          single-element list for one interface. The special value
+          `*` uses all IP addresses from all interfaces. Only
           applicable when `ad_dyndns_update` is `true`.
       ad_dyndns_refresh_interval:
         type: int
@@ -254,7 +255,7 @@ argument_specs:
             description: >
               The SSSD configuration option name.
           value:
-            type: raw
+            type: str
             description: >
               The SSSD configuration option value. Accepts a string
               or integer.
@@ -281,7 +282,7 @@ argument_specs:
             description: >
               The SSSD domain configuration option name.
           value:
-            type: raw
+            type: str
             description: >
               The SSSD domain configuration option value. Accepts
               a string or integer.
