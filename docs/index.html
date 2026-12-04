@@ -457,7 +457,7 @@ id="ad_integration_leave_computer_name">ad_integration_leave_computer_name</h3>
 <p>The computer name passed to <code>adcli reset-computer</code>. By
 default, the role uses the host's FQDN. Set this when the AD computer
 account uses a different name.</p>
-<p>Default: null</p>
+<p>Default: Not set (the role uses the host's FQDN)</p>
 <h3
 id="ad_integration_leave_sssd_cache_delete">ad_integration_leave_sssd_cache_delete</h3>
 <p>When <code>ad_integration_state: absent</code>, set this to
@@ -602,16 +602,17 @@ for communicating with the DNS server. Only applicable if <a
 href="#ad_dyndns_update">ad_dyndns_update</a> is true</p>
 <p>Default: false</p>
 <h3 id="ad_dyndns_auth">ad_dyndns_auth</h3>
-<p>Optional. If true, GSS-TSIG authentication will be used for secure
-updates with the DNS server when updating A and AAAA records. Only
-applicable if <a href="#ad_dyndns_update">ad_dyndns_update</a> is
-true</p>
-<p>Default: true</p>
+<p>Optional. The authentication method used for secure updates of A and
+AAAA records with the DNS server. Valid values are <code>GSS-TSIG</code>
+for GSS-TSIG authentication or <code>none</code> to allow insecure
+updates. Only applicable if <a
+href="#ad_dyndns_update">ad_dyndns_update</a> is true</p>
+<p>Default: Not set (SSSD uses GSS-TSIG)</p>
 <h3 id="ad_dyndns_server">ad_dyndns_server</h3>
 <p>Optional. DNS server to use when performing a DNS update when
 autodetection settings fail. Only applicable if <a
 href="#ad_dyndns_update">ad_dyndns_update</a> is true</p>
-<p>Default: None (let nsupdate choose the server)</p>
+<p>Default: Not set (let nsupdate choose the server)</p>
 <h3
 id="ad_integration_join_parameters">ad_integration_join_parameters</h3>
 <p>Additional parameters (as a string) supplied directly to the realm
@@ -752,7 +753,7 @@ the user that a reboot is required, allowing for custom handling of the
 reboot requirement. If this variable is not set, the role will fail to
 ensure the reboot requirement is not overlooked. For non-transactional
 update systems, this variable is ignored.</p>
-<p>Default: null</p>
+<p>Default: Not set (the role fails if a reboot is required)</p>
 <h1 id="example-playbook">Example Playbook</h1>
 <p>The following is an example playbook to setup direct Active Directory
 integration with AD domain <code>domain.example.com</code>, the join
