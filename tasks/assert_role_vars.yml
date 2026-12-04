@@ -122,16 +122,16 @@
        ad_integration_dns_connection_name | d(none) is none or
        ad_integration_dns_connection_type | d(none) is none)
 
-- name: Assert ad_dyndns_iface is null, a string, or a list of strings
+- name: Assert ad_dyndns_iface is null or a list of strings
   ansible.builtin.assert:
     that:
       - >-
         (ad_dyndns_iface is none)
-        or (ad_dyndns_iface is string)
         or (ad_dyndns_iface is sequence and ad_dyndns_iface is not mapping
+            and ad_dyndns_iface is not string
             and ad_dyndns_iface | reject('string') | list | length == 0)
     fail_msg: >-
-      ad_dyndns_iface must be null, a string, or a list of strings,
+      ad_dyndns_iface must be null or a list of strings,
       got {{ ad_dyndns_iface | type_debug }}
   when: ad_dyndns_iface is defined
 

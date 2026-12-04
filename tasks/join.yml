@@ -304,7 +304,7 @@
         - key: dyndns_ttl
           value: "{{ ad_dyndns_ttl | int }}"
         - key: dyndns_iface
-          value: "{{ ad_dyndns_iface | string
+          value: "{{ ad_dyndns_iface | join(',')
             if ad_dyndns_iface | d(none) is not none else '' }}"
         - key: dyndns_refresh_interval
           value: "{{ ad_dyndns_refresh_interval | int }}"
