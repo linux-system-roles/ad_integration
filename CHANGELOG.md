@@ -1,6 +1,13 @@
 Changelog
 =========
 
+[1.10.1] - 2026-12-08
+--------------------
+
+### Other Changes
+
+- refactor: remove null placeholders in favor of argument_specs validation (#253)
+
 [1.10.0] - 2026-11-23
 --------------------
 
