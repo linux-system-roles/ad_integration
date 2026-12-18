@@ -1,6 +1,15 @@
 Changelog
 =========
 
+[2.0.0] - 2026-12-18
+--------------------
+
+### Other Changes
+
+- refactor!: accept only a list of interfaces for ad_dyndns_iface (#254)
+- ci: install virtualenv<21.16 for the ansible-test py39 job (#256)
+- test: avoid realmd idle-timeout race in tests_leave.yml (#257)
+
 [1.10.1] - 2026-12-08
 --------------------
 
